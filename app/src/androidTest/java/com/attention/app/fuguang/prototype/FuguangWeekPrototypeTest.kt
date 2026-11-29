@@ -2,15 +2,16 @@ package com.attention.app.fuguang.prototype
 
 import androidx.compose.ui.test.assertIsEnabled
 import androidx.compose.ui.test.assertIsNotEnabled
+import androidx.compose.ui.test.hasTestTag
+import androidx.compose.ui.test.hasText
 import androidx.compose.ui.test.junit4.createComposeRule
-import androidx.compose.ui.test.onAllNodesWithText
 import androidx.compose.ui.test.onNodeWithTag
 import androidx.compose.ui.test.onNodeWithText
 import androidx.compose.ui.test.performClick
+import androidx.compose.ui.test.performScrollToNode
 import androidx.test.ext.junit.runners.AndroidJUnit4
 import com.attention.app.ui.theme.AttentionTheme
 import org.junit.Assert.assertEquals
-import org.junit.Assert.assertTrue
 import org.junit.Rule
 import org.junit.Test
 import org.junit.runner.RunWith
@@ -74,7 +75,10 @@ class FuguangWeekPrototypeTest {
                 )
             }
         }
+        // 落点页是 LazyColumn：先把目标元素滚进来，再断言与点击。
+        rule.onNodeWithTag("relocate-screen").performScrollToNode(hasText("先挑一个落点"))
         rule.onNodeWithText("先挑一个落点").assertIsNotEnabled()
+        rule.onNodeWithTag("relocate-screen").performScrollToNode(hasTestTag("relocation-B"))
         rule.onNodeWithTag("relocation-B").performClick()
         rule.runOnIdle { assertEquals('B', picked) }
     }
@@ -105,9 +109,16 @@ class FuguangWeekPrototypeTest {
                 )
             }
         }
+        // LazyColumn 只组合可见的 item，所以断言前一律先滚到目标，
+        // 不要依赖首屏高度（CI 的模拟器与真机屏幕高度不同，首屏组合到的 item 也不同）。
+        listOf("recap-1", "recap-2", "recap-3").forEach { id ->
+            rule.onNodeWithTag("recognize-screen").performScrollToNode(hasTestTag(id))
+            rule.onNodeWithTag(id).assertExists()
+        }
+        rule.onNodeWithTag("recognize-screen").performScrollToNode(hasText("我来确定一下你的要求"))
         rule.onNodeWithText("我来确定一下你的要求").assertExists()
+        rule.onNodeWithTag("recognize-screen").performScrollToNode(hasText("还有 3 条没确认"))
         rule.onNodeWithText("还有 3 条没确认").assertIsNotEnabled()
-        assertTrue(rule.onAllNodesWithText("改一下").fetchSemanticsNodes().size == 3)
     }
 
     @Test
@@ -130,7 +141,10 @@ class FuguangWeekPrototypeTest {
             }
         }
         rule.onNodeWithTag("day-screen").assertExists()
-        rule.onNodeWithText("继续 · 下一条").assertIsEnabled()
+        // 时间轴与底部出口都是 LazyColumn 里的 item，首屏未必组合到，先滚过去。
+        rule.onNodeWithTag("day-screen").performScrollToNode(hasTestTag("timeline-thu-writing"))
         rule.onNodeWithTag("timeline-thu-writing").assertExists()
+        rule.onNodeWithTag("day-screen").performScrollToNode(hasText("继续 · 下一条"))
+        rule.onNodeWithText("继续 · 下一条").assertIsEnabled()
     }
 }
