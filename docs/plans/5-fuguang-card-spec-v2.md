@@ -7,10 +7,9 @@
 
 ## 独立范围
 
-- 主代码：`app/src/main/java/com/attention/app/fuguang/cardspec/`
-- Debug 入口：`app/src/debug/java/com/attention/app/fuguang/cardspec/`
-- 单元测试：`app/src/test/java/com/attention/app/fuguang/cardspec/`
-- 启动页新增第四个入口，并保留原来三个入口。
+- Debug 交互代码与入口：`app/src/debug/java/com/attention/app/fuguang/cardspec/`（仅打入 debug 变体，不进入 release 发布包）
+- 单元测试：`app/src/testDebug/java/com/attention/app/fuguang/cardspec/`
+- Debug 桌面启动项新增第四个浮光入口（`浮光·卡片规范交互版`），并保留主应用与原有三个 debug 入口。
 
 ## 八拍
 

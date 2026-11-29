@@ -413,7 +413,7 @@ private data class ThinkingState(val label: String, val loading: Boolean)
 
 private const val THINKING_MILLIS = 900L
 private const val DONE_MILLIS = 500L
-private const val CHAT_TAB_INDEX = 0
+private const val CHAT_TAB_INDEX = 3
 private const val WEEK_DEFAULT_INDEX = 2
 private val PAGE_HORIZONTAL = 16.dp
 private const val THINKING_PROGRESS = "正在核对这周的空档…"
