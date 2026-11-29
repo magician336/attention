@@ -55,5 +55,22 @@
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
+
+        <!--
+          按《浮光 · 卡片组件规范 v1》重写的八拍交互版（C1–C8 + 三处闸门）。
+          交付包里它是唯一入口，原版清单把 .MainActivity 的 LAUNCHER 摘掉、
+          把旧演示入口全部下掉——那是给独立演示 APK 用的。这里只加这一个入口，
+          主应用和其余演示入口照旧，方便并排对照。
+        -->
+        <activity
+            android:name=".fuguang.cardspec.FuguangCardSpecInteractiveActivity"
+            android:exported="true"
+            android:label="浮光·卡片规范交互版"
+            android:windowSoftInputMode="adjustResize">
+            <intent-filter>
+                <action android:name="android.intent.action.MAIN" />
+                <category android:name="android.intent.category.LAUNCHER" />
+            </intent-filter>
+        </activity>
     </application>
 </manifest>
